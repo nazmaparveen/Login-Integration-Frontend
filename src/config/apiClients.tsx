@@ -25,7 +25,6 @@ export const apiClients = async <T = any,>(
   if (endpoint.includes("auth/?action=login")) {
     localStorage.clear();
   }
-  //  debugger
 
   const token = getAuthToken();
 
@@ -47,21 +46,26 @@ export const apiClients = async <T = any,>(
     });
 
     if (!response.ok) {
-      const errorBody = await response.json();
-      console.log("API Error:", errorBody);
-
-      const error = new Error(errorBody.message || "An error occurred");
+      let errorMessage: string;
+      try {
+        const errorBody = await response.json();
+        console.log("API Error:", errorBody);
+        errorMessage = errorBody.message || `HTTP error! status: ${response.status}`;
+      } catch (e) {
+        errorMessage = `HTTP error! status: ${response.status}`;
+      }
+      const error = new Error(errorMessage);
       (error as any).status = response.status;
-      (error as any).errorDetails = errorBody;
       throw error;
     }
 
     return response.json() as Promise<T>;
   } catch (error) {
+    // If it's already an Error instance, rethrow it
     if (error instanceof Error) {
-      throw new Error(error.message);
-    } else {
-      throw new Error("An unexpected error occurred");
+      throw error;
     }
+    // Otherwise, wrap it in an Error
+    throw new Error("An unexpected error occurred");
   }
 };

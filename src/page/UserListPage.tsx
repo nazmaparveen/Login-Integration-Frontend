@@ -66,7 +66,7 @@ const UserPage = () => {
           <h1 className="text-2xl font-bold">User Management</h1>
           <p className="text-gray-600 mt-1">Total Users: {users.length}</p>
         </div>
-        <div className="flex items-center gap-4">
+        {/* <div className="flex items-center gap-4">
           <div className="relative">
             <input
               type="text"
@@ -75,7 +75,7 @@ const UserPage = () => {
             />
             <span className="absolute right-3 top-2.5 text-gray-400">🔍</span>
           </div>
-        </div>
+        </div> */}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {users.map((user) => (
@@ -93,6 +93,7 @@ const UserPage = () => {
             <div className="mt-4 pt-4 border-t flex justify-between items-center">
               <p className="text-xs text-gray-500">Created: {new Date().toLocaleDateString()}</p>
               <div className="flex gap-2">
+
                 <button
                   className={clsx(
                     "px-3 py-1 rounded transition-colors",
@@ -105,6 +106,8 @@ const UserPage = () => {
                 >
                   {selectedUser?.id === user.id ? "Editing..." : "Edit"}
                 </button>
+
+
                 <button
                   className="text-red-600 hover:text-red-800 px-3 py-1 rounded"
                   onClick={() => handleDelete(user.id)}

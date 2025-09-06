@@ -1,25 +1,18 @@
-// components/model/DeleteModal.tsx
-
 import React from "react";
 
 type Props = {
-  show: boolean;
+  title: string;
+  message: string;
   handleClose: () => void;
-  patient: any; // 👈 Add this line
   onDelete: () => void;
 };
 
-const DeleteModal: React.FC<Props> = ({ show, handleClose, patient, onDelete }) => {
-  if (!show) return null;
-
+const DeleteModal = ({ title, message, handleClose, onDelete }: Props) => {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white p-6 rounded shadow-lg w-full max-w-md">
-        <h2 className="text-xl font-semibold mb-4">Confirm Delete</h2>
-        <p>
-          Are you sure you want to delete{" "}
-          <strong>{patient?.name || "this patient"}</strong>?
-        </p>
+        <h2 className="text-xl font-semibold mb-4">{title}</h2>
+        <p className="text-gray-600 mb-6">{message}</p>
         <div className="mt-6 flex justify-end space-x-3">
           <button
             onClick={handleClose}
